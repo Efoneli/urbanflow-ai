@@ -1,0 +1,141 @@
+{
+  "experiment": "rolling_one_hour_ahead",
+  "seed": 42,
+  "selection_metric": "validation_rmse",
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_24",
+    "lag_48",
+    "lag_168",
+    "mean_3",
+    "mean_24",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "weekend",
+    "month_sin",
+    "month_cos"
+  ],
+  "splits": {
+    "train": {
+      "count": 19399,
+      "start": "2012-10-12 14:00",
+      "end": "2017-09-27 11:00"
+    },
+    "validation": {
+      "count": 4157,
+      "start": "2017-09-27 12:00",
+      "end": "2018-04-05 23:00"
+    },
+    "test": {
+      "count": 4158,
+      "start": "2018-04-06 00:00",
+      "end": "2018-09-30 23:00"
+    }
+  },
+  "models": {
+    "Persistence": {
+      "validation": {
+        "mae": 591.6242,
+        "rmse": 818.1807,
+        "r2": 0.8267
+      },
+      "test": {
+        "mae": 587.2403,
+        "rmse": 816.2904,
+        "r2": 0.8301
+      }
+    },
+    "Daily seasonal naive": {
+      "validation": {
+        "mae": 602.4924,
+        "rmse": 1036.6138,
+        "r2": 0.7219
+      },
+      "test": {
+        "mae": 532.7932,
+        "rmse": 1014.7927,
+        "r2": 0.7374
+      }
+    },
+    "Weekly seasonal naive": {
+      "validation": {
+        "mae": 392.9935,
+        "rmse": 711.5372,
+        "r2": 0.869
+      },
+      "test": {
+        "mae": 297.3579,
+        "rmse": 616.6794,
+        "r2": 0.903
+      }
+    },
+    "Ridge regression": {
+      "validation": {
+        "mae": 307.8121,
+        "rmse": 440.9996,
+        "r2": 0.9497
+      },
+      "test": {
+        "mae": 266.1549,
+        "rmse": 392.4162,
+        "r2": 0.9607
+      }
+    },
+    "Random forest": {
+      "validation": {
+        "mae": 169.2914,
+        "rmse": 272.9414,
+        "r2": 0.9807
+      },
+      "test": {
+        "mae": 139.4289,
+        "rmse": 219.1533,
+        "r2": 0.9878
+      }
+    },
+    "Gradient boosting": {
+      "validation": {
+        "mae": 166.9702,
+        "rmse": 259.511,
+        "r2": 0.9826
+      },
+      "test": {
+        "mae": 135.3609,
+        "rmse": 208.7765,
+        "r2": 0.9889
+      }
+    }
+  },
+  "selected_model": "Gradient boosting",
+  "baseline": "Weekly seasonal naive",
+  "test_rmse_improvement_pct": 66.15,
+  "data_quality": {
+    "raw_rows": 48204,
+    "unique_hours": 40575,
+    "duplicate_rows": 7629,
+    "conflicting_duplicates": 0,
+    "calendar_hours": 52551,
+    "missing_hours": 11976,
+    "eligible_hours": 27714,
+    "excluded_observed_hours": 12861,
+    "first": "2012-10-02 09:00",
+    "last": "2018-09-30 23:00",
+    "zero_volume_hours": 2
+  },
+  "summary": {
+    "source": "UCI Metro Interstate Traffic Volume (Hogue, 2019)",
+    "location": "I-94 westbound, ATR station 301, Minneapolis\u2013St Paul, Minnesota, USA",
+    "observed_mean": 3290.65,
+    "observed_max": 7280,
+    "complete_days": 1214,
+    "mean_daily_vehicles": 79017.33,
+    "p90_threshold": 5835.0,
+    "high_volume_hours": 4061,
+    "peak_weekday_hour": 16,
+    "peak_weekend_hour": 13
+  }
+}

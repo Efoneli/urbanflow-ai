@@ -1,0 +1,13 @@
+{
+  "raw_rows": 48204,
+  "unique_hours": 40575,
+  "duplicate_rows": 7629,
+  "conflicting_duplicates": 0,
+  "calendar_hours": 52551,
+  "missing_hours": 11976,
+  "eligible_hours": 27714,
+  "excluded_observed_hours": 12861,
+  "first": "2012-10-02 09:00",
+  "last": "2018-09-30 23:00",
+  "zero_volume_hours": 2
+}

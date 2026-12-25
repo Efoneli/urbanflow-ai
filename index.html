@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="UrbanFlow AI — reproducible urban traffic volume forecasting research using real historical UCI data."><title>UrbanFlow AI | Urban Mobility Research</title><link rel="stylesheet" href="assets/styles.css"><script defer src="assets/report-data.js"></script><script defer src="assets/app.js"></script></head>
+<body>
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#overview"><span class="brandmark"><b></b><b></b><b></b></span><span>UrbanFlow <em>AI</em><small>Mobility intelligence</small></span></a>
+ <div class="nav-label">RESEARCH WORKSPACE</div>
+ <nav aria-label="Main navigation">
+  <a href="#overview" data-view="overview" class="active"><span class="nav-icon">▦</span>Overview</a>
+  <a href="#patterns" data-view="patterns"><span class="nav-icon">▤</span>Traffic patterns</a>
+  <a href="#forecast" data-view="forecast"><span class="nav-icon">⌁</span>Forecasting</a>
+  <a href="#sustainability" data-view="sustainability"><span class="nav-icon">◉</span>Sustainability</a>
+  <a href="#research" data-view="research"><span class="nav-icon">▧</span>Methodology</a>
+ </nav>
+ <div class="sidebar-foot"><span class="green-dot"></span>Offline-ready research demo<small>Real historical traffic counts<br>UCI data · 2012–2018</small></div>
+</aside>
+<div class="main-shell">
+<header class="topbar"><div><button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><span class="muted">Workspace / </span><b id="breadcrumb">Overview</b></div><div class="header-info"><span class="green-dot"></span>Historical dataset <span class="separator"></span> Minnesota, USA</div></header>
+<main>
+<section id="overview" class="view">
+ <div class="page-heading"><div><div class="eyebrow">URBAN MOBILITY RESEARCH</div><h1>Traffic intelligence</h1><p>Understand recurring traffic patterns and forecast hourly corridor volume with machine learning.</p></div><span class="chip">I-94 · Station 301</span></div>
+ <div class="banner"><span class="banner-icon">i</span><div><strong>Real historical observations</strong><p>Westbound I-94 near Minneapolis–St Paul, USA. Hourly vehicle counts from 2012 to 2018; not real-time traffic or measured congestion.</p></div></div>
+ <div class="kpis" id="overview-kpis"></div>
+ <div class="chart-grid">
+  <article class="card large"><div class="card-heading"><div><h2>Daily traffic signature</h2><p>Mean hourly vehicle counts across observed days.</p></div><div class="legend"><span><i class="dot teal"></i>Weekday</span><span><i class="dot blue"></i>Weekend</span></div></div><canvas id="overview-profile" height="265" aria-label="Weekday and weekend hourly average volume"></canvas><p class="chart-note" id="profile-note"></p></article>
+  <article class="card insight"><h2>Forecast model</h2><p>Selected using validation RMSE</p><div id="model-highlight"></div><a class="text-link" href="#forecast">Explore benchmark →</a><hr><h3>Study boundary</h3><p>One road sensor. No GPS, travel speed, delay, or network-wide coverage. The model forecasts volume, not congestion severity.</p></article>
+ </div>
+ <article class="card"><div class="card-heading"><div><h2>Historical volume by month</h2><p>Mean vehicles per observed hour; missing observations excluded.</p></div></div><canvas id="monthly-chart" height="245" aria-label="Monthly average observed traffic volume"></canvas></article>
+</section>
+<section id="patterns" class="view" hidden>
+ <div class="page-heading"><div><div class="eyebrow">EXPLORATORY ANALYSIS</div><h1>Traffic patterns</h1><p>Compare temporal demand at the selected monitoring station.</p></div></div>
+ <div class="chart-grid">
+  <article class="card large"><h2>Hourly traffic heatmap</h2><p>Average count per observed hour by day of week. Darker cells indicate higher volumes.</p><div class="heatmap-scroll"><div id="heatmap" class="heatmap" role="table" aria-label="Mean hourly traffic counts by weekday"></div></div><div class="heat-legend">Low <span></span> High</div></article>
+  <article class="card"><h2>Peak-volume periods</h2><p>Relative intensity, not observed congestion.</p><div id="pattern-stats"></div></article>
+ </div>
+ <article class="card"><div class="card-heading"><div><h2>Weekday and weekend comparison</h2><p>Aggregated historical observations.</p></div><div class="legend"><span><i class="dot teal"></i>Weekday</span><span><i class="dot blue"></i>Weekend</span></div></div><canvas id="pattern-profile" height="290" aria-label="Average volume for weekday and weekend by hour"></canvas></article>
+</section>
+<section id="forecast" class="view" hidden>
+ <div class="page-heading"><div><div class="eyebrow">PREDICTIVE ANALYTICS</div><h1>Hourly traffic forecasting</h1><p>One-hour-ahead estimates evaluated on a chronological historical test set.</p></div><a class="button secondary" href="outputs/test_predictions.csv" download>Download test predictions</a></div>
+ <div class="banner"><span class="banner-icon">i</span><div><strong>Rolling one-step evaluation</strong><p>Actual past observations are available at each forecast origin. No live feed or multi-step future forecast is implied.</p></div></div>
+ <div id="forecast-kpis" class="kpis"></div>
+ <article class="card"><div class="card-heading"><div><h2>Actual vs predicted</h2><p id="window-note">Historical evaluation window</p></div><label for="window-select" class="control-label">Window <select id="window-select"></select></label></div><div class="legend"><span><i class="dot slate"></i>Actual</span><span><i class="dot teal"></i>Selected model</span><span><i class="dot blue"></i>Baseline</span></div><canvas id="prediction-chart" height="315" aria-label="Selected test period actual and forecast traffic counts"></canvas><p class="chart-note">Lines break where eligible observations are missing; timestamps follow the dataset's supplied local clock.</p></article>
+ <article class="card"><div class="card-heading"><div><h2>Model benchmark</h2><p>Model selection uses validation RMSE. Test scores are reported on the same eligible hours.</p></div><a class="text-link" href="outputs/metrics.json" download>Metrics JSON ↓</a></div><div class="table-scroll"><table><thead><tr><th>Model</th><th>Validation RMSE</th><th>Test RMSE</th><th>Test MAE</th><th>Test R²</th></tr></thead><tbody id="model-rows"></tbody></table></div><p class="chart-note">MAE and RMSE are vehicle counts per hourly interval; lower is better. R² compares against a constant mean reference.</p></article>
+</section>
+<section id="sustainability" class="view" hidden>
+ <div class="page-heading"><div><div class="eyebrow">SCENARIO ANALYSIS</div><h1>Mobility &amp; sustainability</h1><p>Explore a hypothetical change in vehicle trips within a chosen segment.</p></div></div>
+ <div class="banner amber"><span class="banner-icon">!</span><div><strong>Illustrative operational emissions scenario</strong><p>This is not an emissions inventory, a traffic intervention prediction, or a measured environmental impact. Inputs are user assumptions, not local emission-factor estimates.</p></div></div>
+ <div class="chart-grid">
+ <article class="card"><h2>Scenario inputs</h2><p>Baseline is average observed daily vehicle count across complete 24-hour days.</p><div class="slider-group"><label for="reduction">Hypothetical vehicle trips avoided <output id="reduction-label"></output></label><input type="range" id="reduction" min="0" max="50" step="1" value="10"></div>
+ <div class="slider-group"><label for="distance">Distance travelled on assumed segment <output id="distance-label"></output></label><input type="range" id="distance" min="1" max="20" step="1" value="5"></div>
+ <div class="slider-group"><label for="factor">Assumed emissions per vehicle-km <output id="factor-label"></output></label><input type="range" id="factor" min="0.05" max="0.5" step="0.01" value="0.2"></div>
+ <button class="button secondary" id="reset">Reset assumptions</button></article>
+ <article class="card"><h2>Scenario comparison</h2><p>Illustrative kg CO₂e per average complete historical day.</p><div id="scenario-bars" class="bars"></div><p class="chart-note">Baseline = observed mean daily count × assumed km × assumed kg CO₂e/vehicle-km. Scenario = baseline × (1 − trip reduction).</p></article>
+ </div><div class="kpis" id="scenario-kpis"></div>
+ <article class="card"><h2>Interpretation</h2><p>Changing assumptions changes the arithmetic result only. This calculator assumes constant vehicle composition and distance, no replacement travel, and no induced or displaced traffic. It does not quantify fuel use, lifecycle emissions, travel time, or actual effects of policy.</p></article>
+</section>
+<section id="research" class="view" hidden>
+ <div class="page-heading"><div><div class="eyebrow">REPRODUCIBLE RESEARCH</div><h1>Methodology &amp; evidence</h1><p>Source provenance, chronological evaluation and limitations.</p></div></div>
+ <article class="card research-banner"><h2>Can historical traffic counts and temporal context predict near-term corridor demand?</h2><p>UrbanFlow AI investigates whether lagged traffic observations and calendar features support one-hour-ahead volume forecasts, comparing machine learning with straightforward statistical benchmarks.</p><a href="https://doi.org/10.24432/C5X60B" target="_blank" rel="noopener noreferrer">View original UCI dataset ↗</a></article>
+ <div class="chart-grid"><article class="card"><h2>Data quality</h2><div id="quality-stats"></div><p>Repeated timestamps have identical counts and are collapsed to one value. Missing hours remain missing; lagged and rolling features only use exact historical hourly values.</p></article><article class="card"><h2>Chronological partitions</h2><div id="splits"></div><p>Features are computed without future information; estimators train exclusively on the training partition, with the validation partition used for model selection.</p></article></div>
+ <article class="card"><h2>Feature engineering</h2><p>Features are derived from historical vehicle counts and calendar information available at prediction time. Recorded future weather is deliberately not used.</p><div id="features" class="tags"></div></article>
+ <article class="card"><h2>Limitations</h2><ul class="limit-list"><li>Only one station on a US interstate; findings are not validated for Nigerian cities, multi-road networks, or present-day flows.</li><li>Missing hourly counts and complete-case features can change the distribution of evaluated observations. Local timestamps do not contain timezone offsets.</li><li>Rolling one-hour-ahead forecasts require observed lag values. This is not multi-hour recursive forecasting.</li><li>Traffic volume is not equivalent to speed, delay, density, congestion, or demand across an entire city.</li><li>Emissions estimates are hypothetical arithmetic, not a calibrated policy model.</li></ul><h3>Data attribution</h3><p>Hogue, J. (2019). <em>Metro Interstate Traffic Volume.</em> UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5X60B">DOI: 10.24432/C5X60B</a>. CC BY 4.0. Processed by UrbanFlow AI.</p></article>
+</section>
+<footer>UrbanFlow AI · Historical traffic analytics research prototype</footer>
+</main></div>
+</body></html>
